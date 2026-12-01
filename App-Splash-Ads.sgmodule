@@ -1,9 +1,14 @@
 #!name=App Splash Ads
-#!desc=应用开屏广告去除。目前支持豆瓣，后续逐步添加其他应用规则。
+#!desc=过滤豆瓣开屏广告、电影广告和信息流广告。
 
 [Body Rewrite]
 # 豆瓣：关闭广告 SDK、开屏竞价及预加载配置
 http-response-jq ^https://frodo\.douban\.com/api/v2/feature_switch(?:\?|$) '.enable_sdk_ad = false | .enable_splash_client_bid = false | .splash_client_bid_use_preload = false | .splash_sdk_info = []'
 
+[Map Local]
+^https://api\.douban\.com/v\d+/app_ads/splash(?:[/?]|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json; charset=utf-8"
+^https://frodo\.douban\.com/api/v\d+/movie/ad(?:[/?]|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json; charset=utf-8"
+^https://frodo\.douban\.com/api/v\d+/erebor/feed_ad(?:[/?]|$) data-type=text data="{}" status-code=200 header="Content-Type:application/json; charset=utf-8"
+
 [MITM]
-hostname = %APPEND% frodo.douban.com
+hostname = %APPEND% frodo.douban.com, api.douban.com
